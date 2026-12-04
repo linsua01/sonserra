@@ -1,2 +1,13 @@
 dist/
 .DS_Store
+
+# Original photos stay on the Mac; only dist/ (reduced) is published
+etapas/**/*.jpg
+etapas/**/*.jpeg
+etapas/**/*.png
+etapas/**/*.heic
+etapas/**/*.webp
+etapas/**/*.JPG
+etapas/**/*.JPEG
+etapas/**/*.PNG
+etapas/**/*.HEIC
