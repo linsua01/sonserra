@@ -4,7 +4,7 @@
   --muted: #8a8a8a;
   --line: #e6e6e6;
   --bg: #fff;
-  --gap: 18px;
+  --gap: 12px;
   --side: 24px;
 }
 * { box-sizing: border-box; }
@@ -46,7 +46,8 @@ nav li { display: inline-block; margin-left: 18px; }
 .stage-text .date, .stage-text .count { color: var(--muted); }
 .stage-text .desc { margin: 14px 0; }
 
-.gallery { columns: 2; column-gap: var(--gap); }
+.gallery { columns: 3; column-gap: var(--gap); }
+@media (max-width: 1100px) { .gallery { columns: 2; } }
 figure { margin: 0 0 var(--gap); break-inside: avoid; }
 figure img { display: block; width: 100%; height: auto; background: #f3f3f3; cursor: zoom-in; transition: opacity .2s; }
 figure a:hover img { opacity: .88; }
