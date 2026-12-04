@@ -46,9 +46,9 @@ nav li { display: inline-block; margin-left: 18px; }
 .stage-text .date, .stage-text .count { color: var(--muted); }
 .stage-text .desc { margin: 14px 0; }
 
-.gallery { columns: 3; column-gap: var(--gap); }
-@media (max-width: 1100px) { .gallery { columns: 2; } }
-figure { margin: 0 0 var(--gap); break-inside: avoid; }
+/* Justified rows (built in build.py): photos in a row share one height. */
+.gallery .row { display: flex; gap: var(--gap); margin-bottom: var(--gap); align-items: flex-start; }
+figure { margin: 0; min-width: 0; }
 figure img { display: block; width: 100%; height: auto; background: #f3f3f3; cursor: zoom-in; transition: opacity .2s; }
 figure a:hover img { opacity: .88; }
 figcaption { padding-top: 6px; }
@@ -79,6 +79,7 @@ footer { padding: 80px var(--side) 40px; color: var(--muted); }
   .intro { font-size: 16px; padding-top: 28px; }
   .stage { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
   .stage-text { position: static; max-width: none; }
-  .gallery { columns: 1; }
+  .gallery .row { flex-direction: column; }
+  .gallery figure { flex: none !important; width: 100%; }
   #lightbox { padding: 48px 8px 24px; }
 }

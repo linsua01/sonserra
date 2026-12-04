@@ -104,10 +104,25 @@ def build():
 
     DIST.mkdir(exist_ok=True)
     shutil.copy(ROOT / "assets" / "style.css", DIST / "style.css")
-    shutil.copy(ROOT / "assets" / "lightbox.js", DIST / "lightbox.js")
+    for name in ("lightbox.js",):
+        shutil.copy(ROOT / "assets" / name, DIST / name)
     (DIST / "index.html").write_text(render(site, intro, stages), encoding="utf-8")
     total = sum(len(s["photos"]) for s in stages)
     print(f"{len(stages)} etapas, {total} fotos -> {DIST / 'index.html'}")
+
+
+def row_sizes(n):
+    """Rows of 3 and 2 photos, never a photo alone (unless there is only one).
+    7 -> 3+2+2, 5 -> 3+2, 4 -> 2+2, 8 -> 3+3+2."""
+    sizes = []
+    while n > 4:
+        sizes.append(3)
+        n -= 3
+    if n == 4:
+        sizes += [2, 2]
+    elif n:
+        sizes.append(n)
+    return sizes
 
 
 def render(site, intro, stages):
@@ -125,9 +140,14 @@ def render(site, intro, stages):
                 cap = (f'<figcaption>{"<strong>" + e(p["title"]) + "</strong>" if p["title"] else ""}'
                        f'{"<span>" + e(p["desc"]) + "</span>" if p["desc"] else ""}</figcaption>')
             alt = e(p["title"] or f'{s["title"]}, foto {i + 1}')
+            ratio = p["w"] / p["h"]
             figs.append(
-                f'<figure><a href="{p["full"]}" class="lb" data-caption="{e(p["title"])}{" — " + e(p["desc"]) if p["desc"] else ""}">'
+                f'<figure style="flex:{ratio:.4f} 1 0%"><a href="{p["full"]}" class="lb" data-caption="{e(p["title"])}{" — " + e(p["desc"]) if p["desc"] else ""}">'
                 f'<img src="{p["web"]}" width="{p["w"]}" height="{p["h"]}" alt="{alt}" loading="lazy"></a>{cap}</figure>')
+        rows, start = [], 0
+        for size in row_sizes(len(figs)):
+            rows.append('<div class="row">' + "".join(figs[start:start + size]) + "</div>")
+            start += size
         sections.append(f"""
 <section class="stage" id="{s['id']}">
   <div class="stage-text">
@@ -137,7 +157,7 @@ def render(site, intro, stages):
     <div class="desc">{paragraphs(s['desc'])}</div>
     <p class="count">{len(s['photos'])} {'foto' if len(s['photos']) == 1 else 'fotos'}</p>
   </div>
-  <div class="gallery">{''.join(figs) or '<p class="empty">Sin fotos todavía.</p>'}</div>
+  <div class="gallery">{''.join(rows) or '<p class="empty">Sin fotos todavía.</p>'}</div>
 </section>""")
     return f"""<!doctype html>
 <html lang="es">
