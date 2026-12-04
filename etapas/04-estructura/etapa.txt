@@ -1,2 +1,3 @@
 titulo: Estructura y soleras
 ---
+Refuerzo de techos con vigas metálicas y suelo nuevo: mallazo y solera de hormigón sobre la que se apoya todo lo demás.

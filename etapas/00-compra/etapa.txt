@@ -1,2 +1,3 @@
 titulo: Compra
 ---
+Firma, llaves y un brindis. El punto de partida.
