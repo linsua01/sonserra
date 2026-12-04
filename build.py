@@ -126,6 +126,7 @@ def build():
 
     DIST.mkdir(exist_ok=True)
     shutil.copy(ROOT / "assets" / "style.css", DIST / "style.css")
+    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     for name in ("lightbox.js",):
         shutil.copy(ROOT / "assets" / name, DIST / name)
     (DIST / "index.html").write_text(render(site, intro, stages), encoding="utf-8")
@@ -186,6 +187,7 @@ def render(site, intro, stages):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <title>{e(title)}</title>
 <link rel="stylesheet" href="style.css">
 </head>
