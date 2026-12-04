@@ -1,4 +1,5 @@
 titulo: Casa en Son Serra de Marina
 subtitulo: Reforma integral · Son Serra de Marina, Mallorca · 2026
+url: https://linsua01.github.io/sonserra/
 ---
 Una casa junto al mar en el norte de Mallorca, reformada de arriba abajo. Aquí queda el proceso, etapa a etapa: lo que había, lo que se quitó y lo que se ha ido construyendo.

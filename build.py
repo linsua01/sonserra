@@ -148,6 +148,32 @@ def row_sizes(n):
     return sizes
 
 
+def preview_tags(site, intro, stages, title, subtitle):
+    """Open Graph tags for link previews (WhatsApp, Telegram, LinkedIn…).
+    proyecto.txt: 'url:' the public address; 'portada:' optional photo for the
+    preview, as <stage folder>/<photo file>. Default: first photo of the last stage."""
+    e = html.escape
+    url = site.get("url", "").rstrip("/") + "/"
+    desc = subtitle or re.split(r"(?<=\.)\s", intro.strip())[0]
+    image = ""
+    cover = site.get("portada", "")
+    if cover and "/" in cover:
+        folder, name = cover.split("/", 1)
+        image = f"img/{slug(folder)}/{slug(Path(name).stem)}-web.jpg"
+    elif stages and stages[-1]["photos"]:
+        image = stages[-1]["photos"][0]["web"]
+    tags = [f'<meta property="og:type" content="website">',
+            f'<meta property="og:title" content="{e(title)}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            f'<meta name="description" content="{e(desc)}">']
+    if url != "/":
+        tags.append(f'<meta property="og:url" content="{e(url)}">')
+        if image:
+            tags += [f'<meta property="og:image" content="{e(url + image)}">',
+                     '<meta name="twitter:card" content="summary_large_image">']
+    return "\n".join(tags)
+
+
 def render(site, intro, stages):
     e = html.escape
     title = site.get("titulo") or site.get("título") or "Proyecto"
@@ -189,6 +215,7 @@ def render(site, intro, stages):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <title>{e(title)}</title>
+{preview_tags(site, intro, stages, title, subtitle)}
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
