@@ -69,6 +69,25 @@ def dimensions(path):
     return (int(w.group(1)), int(h.group(1))) if w and h else (4, 3)
 
 
+MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def date_range(folder):
+    """'Abril – julio 2026' from photo names like IMG_20260423_152614.jpg."""
+    days = sorted(m.group(1) for p in folder.iterdir()
+                  for m in [re.search(r"(20\d{2}[01]\d[0-3]\d)", p.name)] if m and p.suffix.lower() in IMG_EXT)
+    if not days:
+        return ""
+    (y1, m1), (y2, m2) = [(d[:4], int(d[4:6])) for d in (days[0], days[-1])]
+    first, last = MONTHS[m1 - 1], MONTHS[m2 - 1]
+    if (y1, m1) == (y2, m2):
+        return f"{first.capitalize()} {y1}"
+    if y1 == y2:
+        return f"{first.capitalize()} – {last} {y1}"
+    return f"{first.capitalize()} {y1} – {last} {y2}"
+
+
 def slug(name):
     s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
     return s or "img"
@@ -93,11 +112,14 @@ def build():
             w, h = dimensions(web)
             photos.append({"web": web.relative_to(DIST).as_posix(), "full": full.relative_to(DIST).as_posix(),
                            "w": w, "h": h, "title": title, "desc": pdesc})
+        if not photos:
+            print(f"  (sin fotos, no sale: {folder.name})")
+            continue
         stages.append({
             "id": slug(folder.name),
             "num": number.group(1).zfill(2) if number else "",
             "title": meta.get("titulo") or meta.get("título") or re.sub(r"^\d+[-_ ]*", "", folder.name).replace("-", " ").capitalize(),
-            "date": meta.get("fecha", ""),
+            "date": meta.get("fecha") or date_range(folder),
             "desc": desc,
             "photos": photos,
         })
