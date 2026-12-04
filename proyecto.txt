@@ -1,0 +1,4 @@
+titulo: Reforma — Nombre del proyecto
+subtitulo: Barcelona, 2026
+---
+Seguimiento de la obra etapa a etapa: qué había, qué se hizo y cómo va quedando.

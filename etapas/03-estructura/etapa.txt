@@ -1,0 +1,4 @@
+titulo: Estructura e instalaciones
+fecha: Marzo 2026
+---
+Refuerzos, nuevas instalaciones de agua y electricidad. Texto de ejemplo.

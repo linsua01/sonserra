@@ -1,0 +1,6 @@
+titulo: Estado inicial
+fecha: Enero 2026
+---
+Así estaba el espacio antes de empezar. Texto de ejemplo: cámbialo por la descripción real de la etapa.
+
+Puedes escribir varios párrafos dejando una línea en blanco entre ellos.

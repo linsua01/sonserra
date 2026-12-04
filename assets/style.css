@@ -1,0 +1,83 @@
+/* Minimal portfolio look: white page, small type, lots of air, photos first. */
+:root {
+  --ink: #111;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --bg: #fff;
+  --gap: 18px;
+  --side: 24px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+h1, h2, p { margin: 0; font-size: inherit; font-weight: normal; }
+
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; justify-content: space-between; gap: 32px;
+  padding: 18px var(--side);
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(6px);
+}
+.site p { color: var(--muted); }
+nav ol { list-style: none; margin: 0; padding: 0; text-align: right; }
+nav li { display: inline-block; margin-left: 18px; }
+.num { color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+.intro { max-width: 560px; padding: 48px var(--side) 24px; font-size: 18px; line-height: 1.4; }
+.intro p + p, .desc p + p { margin-top: .9em; }
+
+.stage {
+  display: grid; grid-template-columns: minmax(220px, 1fr) 3fr; gap: 40px;
+  margin: 56px var(--side) 0; padding-top: 16px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 70px;
+}
+.stage-text { position: sticky; top: 80px; align-self: start; max-width: 340px; }
+.stage-text h2 { font-size: 22px; line-height: 1.2; margin: 4px 0 6px; }
+.stage-text .date, .stage-text .count { color: var(--muted); }
+.stage-text .desc { margin: 14px 0; }
+
+.gallery { columns: 2; column-gap: var(--gap); }
+figure { margin: 0 0 var(--gap); break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; background: #f3f3f3; cursor: zoom-in; transition: opacity .2s; }
+figure a:hover img { opacity: .88; }
+figcaption { padding-top: 6px; }
+figcaption strong { font-weight: normal; display: block; }
+figcaption span { color: var(--muted); display: block; }
+.empty { color: var(--muted); }
+
+footer { padding: 80px var(--side) 40px; color: var(--muted); }
+
+#lightbox {
+  position: fixed; inset: 0; z-index: 10; background: rgba(255,255,255,.98);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  padding: 48px 64px 32px;
+}
+#lightbox[hidden] { display: none; }
+#lightbox img { max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; }
+#lightbox .caption { padding-top: 10px; min-height: 1.45em; text-align: center; }
+#lightbox button { position: absolute; background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; padding: 12px; }
+#lightbox .close { top: 10px; right: 14px; }
+#lightbox .prev { left: 10px; top: 50%; transform: translateY(-50%); font-size: 20px; }
+#lightbox .next { right: 10px; top: 50%; transform: translateY(-50%); font-size: 20px; }
+
+@media (max-width: 760px) {
+  :root { --side: 16px; }
+  .top { flex-direction: column; gap: 8px; }
+  nav ol { text-align: left; }
+  nav li { margin: 0 14px 0 0; }
+  .intro { font-size: 16px; padding-top: 28px; }
+  .stage { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+  .stage-text { position: static; max-width: none; }
+  .gallery { columns: 1; }
+  #lightbox { padding: 48px 8px 24px; }
+}

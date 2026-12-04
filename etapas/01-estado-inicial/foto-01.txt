@@ -1,0 +1,3 @@
+titulo: Salón
+---
+Vista desde la entrada. Texto de ejemplo para una foto concreta.
